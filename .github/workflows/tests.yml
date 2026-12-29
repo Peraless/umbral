@@ -1,0 +1,18 @@
+name: Pruebas de auditoría
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m umbral scan examples/entrega-1.csv --contract examples/contract.json --json reports/first.json
+      - run: python -m umbral scan examples/entrega-2.csv --contract examples/contract.json --baseline reports/first.json --html reports/index.html

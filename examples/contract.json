@@ -1,0 +1,11 @@
+{
+  "name": "Recepción de inventario",
+  "key": "folio",
+  "columns": {
+    "folio": {"type": "text", "required": true},
+    "sede": {"type": "text", "required": true, "choices": ["Centro", "Norte", "Sur"]},
+    "unidades": {"type": "integer", "min": 1, "max": 500, "required": true},
+    "costo": {"type": "decimal", "min": 0, "required": true},
+    "fecha": {"type": "date", "required": true}
+  }
+}
